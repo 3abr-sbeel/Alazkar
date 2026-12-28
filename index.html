@@ -102,10 +102,25 @@ section .item,section .item.new{background:transparent!important;border:0!import
 .hello .btn[href="#prayer"]{color:#fff;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 110' fill='%230a1228'%3E%3Cpath d='M0 110V90H40V30l6-16 6 16V90H110V70h20C130 44 170 40 196 18V8h8v10c26 22 66 26 66 52h20v20h58V30l6-16 6 16V90h40v20Z'/%3E%3C/svg%3E") center bottom/100% 45% no-repeat,radial-gradient(ellipse 80px 22px at 18% 35%,rgba(255,255,255,.8),transparent),radial-gradient(ellipse 90px 20px at 85% 25%,rgba(255,255,255,.7),transparent),linear-gradient(180deg,#1d4f8f,#5d93c9 60%,#e8c9a0)}
 html:not(.js) section{display:block}
 html:not(.js) .mosq,html:not(.js) .sk,html:not(.js) #sky{display:none}
+.item.cnt{cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.item.cnt:active{transform:scale(.98)}
+.k{margin-top:8px;text-align:center;font:700 20px Tajawal,sans-serif;color:var(--b);border:2px solid var(--b);border-radius:30px;padding:6px}
+.item.done{opacity:.55}
+
+#ride{--g:#1d1530;--b:#ffd9a0;--b2:#fff6e8;--hl:rgba(20,14,36,.6);position:relative;padding-bottom:180px}
+#ride .wrap{position:relative;z-index:1}
+#ride .item,#ride h1,#ride footer{text-shadow:0 1px 4px #000}
+.road{position:fixed;inset:0;pointer-events:none;background:radial-gradient(circle at 50% 70%,#ffe2a0 0 34px,rgba(255,170,90,.5) 70px,transparent 180px),linear-gradient(180deg,#1b2150,#5b3668 40%,#c2605a 66%,#eda25c 75%,#2a2035 75%)}
+.road::before{content:"";position:absolute;left:0;right:0;bottom:25%;height:14%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 100' preserveAspectRatio='none' fill='%231d1530'%3E%3Cpath d='M0 100V60L60 25l50 35 55-50 70 60 60-40 45 30 60-35v75Z'/%3E%3C/svg%3E") center bottom/100% 100% no-repeat}
+.road::after{content:"";position:absolute;left:0;right:0;bottom:0;height:25%;background:#3b3846;clip-path:polygon(46% 0,54% 0,100% 100%,0 100%)}
+.road i{position:absolute;z-index:1;bottom:0;left:50%;width:6px;margin-left:-3px;height:25%;background:repeating-linear-gradient(180deg,#ffe9b0 0 22px,transparent 22px 44px);animation:drive .6s linear infinite}
+@keyframes drive{to{background-position:0 44px}}
+html:not(.js) .road{display:none}
+.hello .btn[href="#ride"]{color:#fff6e8;background:linear-gradient(90deg,transparent 30%,rgba(255,233,176,.8) 30% 38%,transparent 38% 46%,rgba(255,233,176,.8) 46% 54%,transparent 54% 62%,rgba(255,233,176,.8) 62% 70%,transparent 70%) center 92%/100% 3px no-repeat,linear-gradient(180deg,#1b2150,#5b3668 45%,#c2605a 75%,#3b3846 75%)}
 </style></head><body>
-<section id="home"><div class="wrap hello"><div class="moon"></div><h1>السلام عليكم ورحمة الله وبركاته</h1>
-<p>أتمَّ أذكارك، فإن غلبك الكسل فلا تحرم قلبك من بعضها.</p><div class="had">قال النبي ﷺ: «مَثَلُ الَّذِي يَذْكُرُ رَبَّهُ وَالَّذِي لَا يَذْكُرُ رَبَّهُ مَثَلُ الْحَيِّ وَالْمَيِّتِ»<small>رواه البخاري</small></div>
-<a class="btn" href="#morning">أذكار الصباح</a><a class="btn pm" href="#evening">أذكار المساء</a><a class="btn" href="#sleep">أذكار النوم</a><a class="btn" href="#prayer">أذكار بعد الصلاة</a></div></section>
+<section id="home"><div class="wrap hello"><div class="moon"></div>
+<h1>السلام عليكم ورحمة الله وبركاته</h1><p>أتمَّ أذكارك، فإن غلبك الكسل فلا تحرم قلبك من بعضها.</p><div class="had">قال النبي ﷺ: «مَثَلُ الَّذِي يَذْكُرُ رَبَّهُ وَالَّذِي لَا يَذْكُرُ رَبَّهُ مَثَلُ الْحَيِّ وَالْمَيِّتِ»<small>رواه البخاري</small></div>
+<a class="btn" href="#morning">أذكار الصباح</a><a class="btn pm" href="#evening">أذكار المساء</a><a class="btn" href="#sleep">أذكار النوم</a><a class="btn" href="#prayer">أذكار بعد الصلاة</a><a class="btn" href="#ride">دعاء الركوب</a></div></section>
 <section id="morning"><canvas class="sk" data-k="day"></canvas><div class="wrap"><a class="back" href="#home">رجوع</a>
 <header><h1>أذكار الصباح</h1><div class="orn"></div><p>مختصر من كتاب أذكار الصباح والمساء رواية ودراية — للشيخ عبدالعزيز الطريفي</p></header>
 
@@ -115,29 +130,35 @@ html:not(.js) .mosq,html:not(.js) .sk,html:not(.js) #sky{display:none}
 
 <div class="item"><div class="n">٣</div><div class="body"><div class="t">اللهم إني أسألك العافية في الدنيا والآخرة، اللهم إني أسألك العفو والعافية في ديني ودنياي وأهلي ومالي، اللهم استر عوراتي، وآمن روعاتي، اللهم احفظني من بين يدي ومن خلفي، وعن يميني وعن شمالي، ومن فوقي، وأعوذ بعظمتك أن أغتال من تحتي.</div><span class="c">مرة واحدة</span></div></div>
 
-<div class="item"><div class="n">٤</div><div class="body"><div class="t">قراءة: ﴿قل هو الله أحد﴾ و﴿قل أعوذ برب الفلق﴾ و﴿قل أعوذ برب الناس﴾.</div><span class="c">ثلاث مرات</span></div></div>
+<div class="item"><div class="n">٤</div><div class="body"><div class="t">﴿اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَنْ ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ﴾</div><span class="c">مرة واحدة</span></div></div>
 
-<div class="item"><div class="n">٥</div><div class="body"><div class="t">رضيت بالله رباً، وبالإسلام ديناً، وبمحمد صلى الله عليه وسلم نبياً.</div><span class="c">ثلاث مرات</span></div></div>
+<div class="item"><div class="n">٥</div><div class="body"><div class="t">قراءة: ﴿قل هو الله أحد﴾.</div><span class="c">ثلاث مرات</span></div></div>
 
-<div class="item"><div class="n">٦</div><div class="body"><div class="t">اللهم فاطر السموات والأرض، عالم الغيب والشهادة، رب كل شيء ومليكه، أعوذ بك من شر نفسي وشر الشيطان وشركه، أو أقترف على نفسي ذنباً، أو أجره إلى مسلم.</div><span class="c">مرة واحدة</span></div></div>
+<div class="item"><div class="n">٦</div><div class="body"><div class="t">قراءة: ﴿قل أعوذ برب الفلق﴾.</div><span class="c">ثلاث مرات</span></div></div>
 
-<div class="item"><div class="n">٧</div><div class="body"><div class="t">يا حي يا قيوم، برحمتك أستغيث، أصلح لي شأني كله، ولا تكلني إلى نفسي طرفة عين.</div><span class="c">مرة واحدة</span></div></div>
+<div class="item"><div class="n">٧</div><div class="body"><div class="t">قراءة: ﴿قل أعوذ برب الناس﴾.</div><span class="c">ثلاث مرات</span></div></div>
 
-<div class="item"><div class="n">٨</div><div class="body"><div class="t">أصبحنا وأصبح الملك لله، ولا إله إلا الله وحده لا شريك له، له الملك وله الحمد، وهو على كل شيء قدير، رب أسألك خير ما في هذا اليوم، وخير ما بعده، وأعوذ بك من شر ما في هذا اليوم، وشر ما بعده، رب أعوذ بك من الكسل، وسوء الكبر، رب أعوذ بك من عذاب في النار، وعذاب في القبر.</div><span class="c">مرة واحدة</span></div></div>
+<div class="item"><div class="n">٨</div><div class="body"><div class="t">رضيت بالله رباً، وبالإسلام ديناً، وبمحمد صلى الله عليه وسلم نبياً.</div><span class="c">ثلاث مرات</span></div></div>
 
-<div class="item"><div class="n">٩</div><div class="body"><div class="t">اللهم بك أصبحنا، وبك أمسينا، وبك نحيا، وبك نموت، وإليك النشور.</div><span class="c">مرة واحدة</span></div></div>
+<div class="item"><div class="n">٩</div><div class="body"><div class="t">اللهم فاطر السموات والأرض، عالم الغيب والشهادة، رب كل شيء ومليكه، أعوذ بك من شر نفسي وشر الشيطان وشركه، أو أقترف على نفسي ذنباً، أو أجره إلى مسلم.</div><span class="c">مرة واحدة</span></div></div>
 
-<div class="item"><div class="n">١٠</div><div class="body"><div class="t">سبحان الله وبحمده، عدد خلقه، ورضا نفسه، وزنة عرشه، ومداد كلماته.</div><span class="c">ثلاث مرات</span></div></div>
+<div class="item"><div class="n">١٠</div><div class="body"><div class="t">يا حي يا قيوم، برحمتك أستغيث، أصلح لي شأني كله، ولا تكلني إلى نفسي طرفة عين.</div><span class="c">مرة واحدة</span></div></div>
 
-<div class="item"><div class="n">١١</div><div class="body"><div class="t">أصبحنا على فطرة الإسلام، وعلى كلمة الإخلاص، وعلى دين نبينا محمد، وعلى ملة أبينا إبراهيم حنيفاً وما كان من المشركين.</div><span class="c">مرة واحدة</span></div></div>
+<div class="item"><div class="n">١١</div><div class="body"><div class="t">أصبحنا وأصبح الملك لله، ولا إله إلا الله وحده لا شريك له، له الملك وله الحمد، وهو على كل شيء قدير، رب أسألك خير ما في هذا اليوم، وخير ما بعده، وأعوذ بك من شر ما في هذا اليوم، وشر ما بعده، رب أعوذ بك من الكسل، وسوء الكبر، رب أعوذ بك من عذاب في النار، وعذاب في القبر.</div><span class="c">مرة واحدة</span></div></div>
 
-<div class="item"><div class="n">١٢</div><div class="body"><div class="t">سبحان الله وبحمده.</div><span class="c">مائة مرة</span></div></div>
+<div class="item"><div class="n">١٢</div><div class="body"><div class="t">اللهم بك أصبحنا، وبك أمسينا، وبك نحيا، وبك نموت، وإليك النشور.</div><span class="c">مرة واحدة</span></div></div>
 
-<div class="item"><div class="n">١٣</div><div class="body"><div class="t">لا إله إلا الله وحده لا شريك له، له الملك، وله الحمد، وهو على كل شيء قدير.</div><span class="c">١٠ او ١٠٠</span><div class="h">من قالها مائة مرة في يوم كانت له عدل عشر رقاب وكتبت له مائة حسنة ومحيت عنه مائة سيئة وكانت له حرزا من الشيطان يومه ذلك حتى يمسي ولم يأت أحد بافضل مما جاء به إلا احد عمل اكثر من ذلك. (رواه الترمذي)</div></div></div>
+<div class="item"><div class="n">١٣</div><div class="body"><div class="t">سبحان الله وبحمده، عدد خلقه، ورضا نفسه، وزنة عرشه، ومداد كلماته.</div><span class="c">ثلاث مرات</span></div></div>
 
-<div class="item new"><div class="n">١٤</div><div class="body"><div class="t">اللهم ما أصبح بي من نعمة أو بأحدٍ من خلقك فمنك وحدك لا شريك لك، فلك الحمد ولك الشكر.</div><span class="c">مرة واحدة</span></div></div>
+<div class="item"><div class="n">١٤</div><div class="body"><div class="t">أصبحنا على فطرة الإسلام، وعلى كلمة الإخلاص، وعلى دين نبينا محمد، وعلى ملة أبينا إبراهيم حنيفاً وما كان من المشركين.</div><span class="c">مرة واحدة</span></div></div>
 
-<div class="item new"><div class="n">١٥</div><div class="body"><div class="t">اللهم صلِّ وسلِّم على نبيِّنا محمد.</div><span class="c">عشر مرات</span></div></div>
+<div class="item"><div class="n">١٥</div><div class="body"><div class="t">سبحان الله وبحمده.</div><span class="c">مائة مرة</span></div></div>
+
+<div class="item"><div class="n">١٦</div><div class="body"><div class="t">لا إله إلا الله وحده لا شريك له، له الملك، وله الحمد، وهو على كل شيء قدير.</div><span class="c">١٠ او ١٠٠</span><div class="h">من قالها مائة مرة في يوم كانت له عدل عشر رقاب وكتبت له مائة حسنة ومحيت عنه مائة سيئة وكانت له حرزا من الشيطان يومه ذلك حتى يمسي ولم يأت أحد بافضل مما جاء به إلا احد عمل اكثر من ذلك. (رواه الترمذي)</div></div></div>
+
+<div class="item new"><div class="n">١٧</div><div class="body"><div class="t">اللهم ما أصبح بي من نعمة أو بأحدٍ من خلقك فمنك وحدك لا شريك لك، فلك الحمد ولك الشكر.</div><span class="c">مرة واحدة</span></div></div>
+
+<div class="item new"><div class="n">١٨</div><div class="body"><div class="t">اللهم صلِّ وسلِّم على نبيِّنا محمد.</div><span class="c">عشر مرات</span></div></div>
 
 <footer>تقبّل الله منا ومنكم</footer>
 </div></section>
@@ -150,36 +171,43 @@ html:not(.js) .mosq,html:not(.js) .sk,html:not(.js) #sky{display:none}
 
 <div class="item"><div class="n">٣</div><div class="body"><div class="t">اللهم إني أسألك العافية في الدنيا والآخرة، اللهم إني أسألك العفو والعافية في ديني ودنياي وأهلي ومالي، اللهم استر عوراتي، وآمن روعاتي، اللهم احفظني من بين يدي ومن خلفي، وعن يميني وعن شمالي، ومن فوقي، وأعوذ بعظمتك أن أغتال من تحتي.</div><span class="c">مرة واحدة</span></div></div>
 
-<div class="item"><div class="n">٤</div><div class="body"><div class="t">قراءة: ﴿قل هو الله أحد﴾ و﴿قل أعوذ برب الفلق﴾ و﴿قل أعوذ برب الناس﴾.</div><span class="c">ثلاث مرات</span></div></div>
+<div class="item"><div class="n">٤</div><div class="body"><div class="t">﴿اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَنْ ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ﴾</div><span class="c">مرة واحدة</span></div></div>
 
-<div class="item"><div class="n">٥</div><div class="body"><div class="t">رضيت بالله رباً، وبالإسلام ديناً، وبمحمد صلى الله عليه وسلم نبياً.</div><span class="c">ثلاث مرات</span></div></div>
+<div class="item"><div class="n">٥</div><div class="body"><div class="t">قراءة: ﴿قل هو الله أحد﴾.</div><span class="c">ثلاث مرات</span></div></div>
 
-<div class="item"><div class="n">٦</div><div class="body"><div class="t">اللهم فاطر السموات والأرض، عالم الغيب والشهادة، رب كل شيء ومليكه، أعوذ بك من شر نفسي وشر الشيطان وشركه، أو أقترف على نفسي ذنباً، أو أجره إلى مسلم.</div><span class="c">مرة واحدة</span></div></div>
+<div class="item"><div class="n">٦</div><div class="body"><div class="t">قراءة: ﴿قل أعوذ برب الفلق﴾.</div><span class="c">ثلاث مرات</span></div></div>
 
-<div class="item"><div class="n">٧</div><div class="body"><div class="t">يا حي يا قيوم، برحمتك أستغيث، أصلح لي شأني كله، ولا تكلني إلى نفسي طرفة عين.</div><span class="c">مرة واحدة</span></div></div>
+<div class="item"><div class="n">٧</div><div class="body"><div class="t">قراءة: ﴿قل أعوذ برب الناس﴾.</div><span class="c">ثلاث مرات</span></div></div>
 
-<div class="item"><div class="n">٨</div><div class="body"><div class="t">أمسينا وأمسى الملك لله، ولا إله إلا الله وحده لا شريك له، له الملك وله الحمد، وهو على كل شيء قدير، رب أسألك خير ما في هذه الليلة، وخير ما بعدها، وأعوذ بك من شر ما في هذه الليلة، وشر ما بعدها، رب أعوذ بك من الكسل، وسوء الكبر، رب أعوذ بك من عذاب في النار، وعذاب في القبر.</div><span class="c">مرة واحدة</span></div></div>
+<div class="item"><div class="n">٨</div><div class="body"><div class="t">رضيت بالله رباً، وبالإسلام ديناً، وبمحمد صلى الله عليه وسلم نبياً.</div><span class="c">ثلاث مرات</span></div></div>
 
-<div class="item"><div class="n">٩</div><div class="body"><div class="t">اللهم بك أمسينا، وبك أصبحنا، وبك نحيا، وبك نموت، وإليك المصير.</div><span class="c">مرة واحدة</span></div></div>
+<div class="item"><div class="n">٩</div><div class="body"><div class="t">اللهم فاطر السموات والأرض، عالم الغيب والشهادة، رب كل شيء ومليكه، أعوذ بك من شر نفسي وشر الشيطان وشركه، أو أقترف على نفسي ذنباً، أو أجره إلى مسلم.</div><span class="c">مرة واحدة</span></div></div>
 
-<div class="item"><div class="n">١٠</div><div class="body"><div class="t">أعوذ بكلمات الله التامات من شر ما خلق.</div><span class="c">ثلاث مرات</span></div></div>
+<div class="item"><div class="n">١٠</div><div class="body"><div class="t">يا حي يا قيوم، برحمتك أستغيث، أصلح لي شأني كله، ولا تكلني إلى نفسي طرفة عين.</div><span class="c">مرة واحدة</span></div></div>
 
-<div class="item"><div class="n">١١</div><div class="body"><div class="t">أمسينا على فطرة الإسلام، وعلى كلمة الإخلاص، وعلى دين نبينا محمد، وعلى ملة أبينا إبراهيم حنيفاً وما كان من المشركين.</div><span class="c">مرة واحدة</span></div></div>
+<div class="item"><div class="n">١١</div><div class="body"><div class="t">أمسينا وأمسى الملك لله، ولا إله إلا الله وحده لا شريك له، له الملك وله الحمد، وهو على كل شيء قدير، رب أسألك خير ما في هذه الليلة، وخير ما بعدها، وأعوذ بك من شر ما في هذه الليلة، وشر ما بعدها، رب أعوذ بك من الكسل، وسوء الكبر، رب أعوذ بك من عذاب في النار، وعذاب في القبر.</div><span class="c">مرة واحدة</span></div></div>
 
-<div class="item"><div class="n">١٢</div><div class="body"><div class="t">سبحان الله وبحمده.</div><span class="c">مائة مرة</span></div></div>
+<div class="item"><div class="n">١٢</div><div class="body"><div class="t">اللهم بك أمسينا، وبك أصبحنا، وبك نحيا، وبك نموت، وإليك المصير.</div><span class="c">مرة واحدة</span></div></div>
 
-<div class="item"><div class="n">١٣</div><div class="body"><div class="t">لا إله إلا الله وحده لا شريك له، له الملك، وله الحمد، وهو على كل شيء قدير.</div><span class="c">١٠ او ١٠٠</span><div class="h">من قالها مائة مرة في يوم كانت له عدل عشر رقاب وكتبت له مائة حسنة ومحيت عنه مائة سيئة وكانت له حرزا من الشيطان يومه ذلك حتى يمسي ولم يأت أحد بافضل مما جاء به إلا احد عمل اكثر من ذلك. (رواه الترمذي)</div></div></div>
+<div class="item"><div class="n">١٣</div><div class="body"><div class="t">أعوذ بكلمات الله التامات من شر ما خلق.</div><span class="c">ثلاث مرات</span></div></div>
 
-<div class="item new"><div class="n">١٤</div><div class="body"><div class="t">اللهم ما أمسى بي من نعمة أو بأحدٍ من خلقك فمنك وحدك لا شريك لك، فلك الحمد ولك الشكر.</div><span class="c">مرة واحدة</span></div></div>
+<div class="item"><div class="n">١٤</div><div class="body"><div class="t">أمسينا على فطرة الإسلام، وعلى كلمة الإخلاص، وعلى دين نبينا محمد، وعلى ملة أبينا إبراهيم حنيفاً وما كان من المشركين.</div><span class="c">مرة واحدة</span></div></div>
 
-<div class="item new"><div class="n">١٥</div><div class="body"><div class="t">اللهم صلِّ وسلِّم على نبيِّنا محمد.</div><span class="c">عشر مرات</span></div></div>
+<div class="item"><div class="n">١٥</div><div class="body"><div class="t">سبحان الله وبحمده.</div><span class="c">مائة مرة</span></div></div>
+
+<div class="item"><div class="n">١٦</div><div class="body"><div class="t">لا إله إلا الله وحده لا شريك له، له الملك، وله الحمد، وهو على كل شيء قدير.</div><span class="c">١٠ او ١٠٠</span><div class="h">من قالها مائة مرة في يوم كانت له عدل عشر رقاب وكتبت له مائة حسنة ومحيت عنه مائة سيئة وكانت له حرزا من الشيطان يومه ذلك حتى يمسي ولم يأت أحد بافضل مما جاء به إلا احد عمل اكثر من ذلك. (رواه الترمذي)</div></div></div>
+
+<div class="item new"><div class="n">١٧</div><div class="body"><div class="t">اللهم ما أمسى بي من نعمة أو بأحدٍ من خلقك فمنك وحدك لا شريك لك، فلك الحمد ولك الشكر.</div><span class="c">مرة واحدة</span></div></div>
+
+<div class="item new"><div class="n">١٨</div><div class="body"><div class="t">اللهم صلِّ وسلِّم على نبيِّنا محمد.</div><span class="c">عشر مرات</span></div></div>
 
 <footer>تقبّل الله منا ومنكم</footer>
 </div></section>
 <section id="sleep"><canvas id="sky"></canvas><div class="wrap"><a class="back" href="#home">رجوع</a><header><h1>أذكار النوم</h1><div class="orn"></div></header><div class="item"><div class="n">١</div><div class="body"><div class="t">تجمع كفيك وتنفث فيهما، وتقرأ: ﴿قل هو الله أحد﴾ و﴿قل أعوذ برب الفلق﴾ و﴿قل أعوذ برب الناس﴾، ثم تمسح بهما ما استطعت من جسدك.</div><span class="c">ثلاث مرات</span></div></div><div class="item"><div class="n">٢</div><div class="body"><div class="t">﴿اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَنْ ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ﴾</div><span class="c">مرة واحدة</span></div></div><div class="item"><div class="n">٣</div><div class="body"><div class="t">﴿آمَنَ الرَّسُولُ بِمَا أُنْزِلَ إِلَيْهِ مِنْ رَبِّهِ وَالْمُؤْمِنُونَ ۚ كُلٌّ آمَنَ بِاللَّهِ وَمَلَائِكَتِهِ وَكُتُبِهِ وَرُسُلِهِ لَا نُفَرِّقُ بَيْنَ أَحَدٍ مِنْ رُسُلِهِ ۚ وَقَالُوا سَمِعْنَا وَأَطَعْنَا ۖ غُفْرَانَكَ رَبَّنَا وَإِلَيْكَ الْمَصِيرُ ۝ لَا يُكَلِّفُ اللَّهُ نَفْسًا إِلَّا وُسْعَهَا ۚ لَهَا مَا كَسَبَتْ وَعَلَيْهَا مَا اكْتَسَبَتْ ۗ رَبَّنَا لَا تُؤَاخِذْنَا إِنْ نَسِينَا أَوْ أَخْطَأْنَا ۚ رَبَّنَا وَلَا تَحْمِلْ عَلَيْنَا إِصْرًا كَمَا حَمَلْتَهُ عَلَى الَّذِينَ مِنْ قَبْلِنَا ۚ رَبَّنَا وَلَا تُحَمِّلْنَا مَا لَا طَاقَةَ لَنَا بِهِ ۖ وَاعْفُ عَنَّا وَاغْفِرْ لَنَا وَارْحَمْنَا ۚ أَنْتَ مَوْلَانَا فَانْصُرْنَا عَلَى الْقَوْمِ الْكَافِرِينَ﴾</div><span class="c">مرة واحدة</span></div></div><div class="item"><div class="n">٤</div><div class="body"><div class="t">باسمك ربي وضعت جنبي، وبك أرفعه، إن أمسكت نفسي فارحمها، وإن أرسلتها فاحفظها بما تحفظ به عبادك الصالحين.</div><span class="c">مرة واحدة</span></div></div><div class="item"><div class="n">٥</div><div class="body"><div class="t">اللهم قني عذابك يوم تبعث عبادك.</div><span class="c">ثلاث مرات</span></div></div><div class="item"><div class="n">٦</div><div class="body"><div class="t">باسمك اللهم أموت وأحيا.</div><span class="c">مرة واحدة</span></div></div><div class="item"><div class="n">٧</div><div class="body"><div class="t">سبحان الله (٣٣)، والحمد لله (٣٣)، والله أكبر (٣٤).</div><span class="c">مرة واحدة</span></div></div><div class="item"><div class="n">٨</div><div class="body"><div class="t">اللهم أسلمت نفسي إليك، وفوضت أمري إليك، ووجهت وجهي إليك، وألجأت ظهري إليك، رغبة ورهبة إليك، لا ملجأ ولا منجا منك إلا إليك، آمنت بكتابك الذي أنزلت، وبنبيك الذي أرسلت.</div><span class="c">تجعلها آخر ما تقول</span></div></div><footer>تقبّل الله منا ومنكم</footer></div></section>
+<section id="ride"><div class="road"><i></i></div><div class="wrap"><a class="back" href="#home">رجوع</a><header><h1>دعاء الركوب</h1><div class="orn"></div></header><div class="item"><div class="n">١</div><div class="body"><div class="t">بسم الله.</div><span class="c">مرة واحدة</span></div></div><div class="item"><div class="n">٢</div><div class="body"><div class="t">الحمد لله، ﴿سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَٰذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ ۝ وَإِنَّا إِلَىٰ رَبِّنَا لَمُنْقَلِبُونَ﴾</div><span class="c">مرة واحدة</span></div></div><div class="item"><div class="n">٣</div><div class="body"><div class="t">الحمد لله.</div><span class="c">ثلاث مرات</span></div></div><div class="item"><div class="n">٤</div><div class="body"><div class="t">الله أكبر.</div><span class="c">ثلاث مرات</span></div></div><div class="item"><div class="n">٥</div><div class="body"><div class="t">سبحانك اللهم إني ظلمت نفسي فاغفر لي، فإنه لا يغفر الذنوب إلا أنت.</div><span class="c">مرة واحدة</span></div></div><header><h1>وإذا كان سفرًا</h1></header><div class="item"><div class="n">٦</div><div class="body"><div class="t">الله أكبر.</div><span class="c">ثلاث مرات</span></div></div><div class="item"><div class="n">٧</div><div class="body"><div class="t">﴿سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَٰذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ ۝ وَإِنَّا إِلَىٰ رَبِّنَا لَمُنْقَلِبُونَ﴾ اللهم إنا نسألك في سفرنا هذا البر والتقوى، ومن العمل ما ترضى، اللهم هوِّن علينا سفرنا هذا واطوِ عنا بُعده، اللهم أنت الصاحب في السفر، والخليفة في الأهل، اللهم إني أعوذ بك من وعثاء السفر، وكآبة المنظر، وسوء المنقلب في المال والأهل.</div><span class="c">مرة واحدة</span></div></div><footer>تقبّل الله منا ومنكم</footer></div></section>
 <section id="prayer"><canvas class="sk" data-k="pray"></canvas><div class="mosq"></div><div class="wrap"><a class="back" href="#home">رجوع</a><header><h1>أذكار بعد الصلاة</h1><div class="orn"></div></header><div class="item"><div class="n">١</div><div class="body"><div class="t">أستغفر الله.</div><span class="c">ثلاث مرات</span></div></div><div class="item"><div class="n">٢</div><div class="body"><div class="t">اللهم أنت السلام ومنك السلام، تباركت يا ذا الجلال والإكرام.</div><span class="c">مرة واحدة</span></div></div><div class="item"><div class="n">٣</div><div class="body"><div class="t">لا إله إلا الله وحده لا شريك له، له الملك وله الحمد، وهو على كل شيء قدير، اللهم لا مانع لما أعطيت، ولا معطي لما منعت، ولا ينفع ذا الجد منك الجد.</div><span class="c">مرة واحدة</span></div></div><div class="item"><div class="n">٤</div><div class="body"><div class="t">لا إله إلا الله وحده لا شريك له، له الملك وله الحمد، وهو على كل شيء قدير، لا حول ولا قوة إلا بالله، لا إله إلا الله، ولا نعبد إلا إياه، له النعمة وله الفضل وله الثناء الحسن، لا إله إلا الله مخلصين له الدين ولو كره الكافرون.</div><span class="c">مرة واحدة</span></div></div><div class="item"><div class="n">٥</div><div class="body"><div class="t">سبحان الله (٣٣)، والحمد لله (٣٣)، والله أكبر (٣٣)، ثم تمام المائة: لا إله إلا الله وحده لا شريك له، له الملك وله الحمد، وهو على كل شيء قدير.</div><span class="c">مرة واحدة</span></div></div><div class="item"><div class="n">٦</div><div class="body"><div class="t">﴿اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَنْ ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ﴾</div><span class="c">مرة واحدة</span></div></div><div class="item"><div class="n">٧</div><div class="body"><div class="t">﴿قل هو الله أحد﴾ و﴿قل أعوذ برب الفلق﴾ و﴿قل أعوذ برب الناس﴾.</div><span class="c">مرة، وثلاثاً بعد الفجر والمغرب</span></div></div><div class="item"><div class="n">٨</div><div class="body"><div class="t">اللهم أعني على ذكرك وشكرك وحسن عبادتك.</div><span class="c">مرة واحدة</span></div></div><footer>تقبّل الله منا ومنكم</footer></div></section>
 <script>
-function show(){var h=location.hash.slice(1);if(h!=='morning'&&h!=='evening'&&h!=='sleep'&&h!=='prayer')h='home';
+function show(){var h=location.hash.slice(1);if(h!=='morning'&&h!=='evening'&&h!=='sleep'&&h!=='prayer'&&h!=='ride')h='home';
 document.querySelectorAll('section').forEach(function(s){s.classList.toggle('on',s.id===h)});scrollTo(0,0)}
 addEventListener('hashchange',show);show();
 </script><script>
@@ -208,4 +236,16 @@ o.cl.forEach(function(c){var w=420*c.s,px=((c.x*(W+w)+t*.006*c.s*(1+c.i))%(W+w))
 if(id==='dusk'){x.fillStyle='#160f24';x.beginPath();x.moveTo(0,H);for(var i=0;i<=20;i++)x.lineTo(W*i/20,H*.92-Math.sin(i*.7)*18-Math.sin(i*1.9)*8);x.lineTo(W,H);x.fill();
 x.strokeStyle='#160f24';x.lineWidth=2;for(var b=0;b<5;b++){var bx=(t*.03+b*34)%(W+200)-100,by=H*.2+b%3*18,f=Math.sin(t/180+b)*5;x.beginPath();x.moveTo(bx-9,by-f);x.quadraticCurveTo(bx-3,by-4,bx,by);x.quadraticCurveTo(bx+3,by-4,bx+9,by-f);x.stroke()}}})}
 requestAnimationFrame(draw)})();
+</script><script>
+document.querySelectorAll('.item').forEach(function(it){
+var c=it.querySelector('.c').textContent,t=it.querySelector('.t').textContent,max=0;
+if(c.indexOf('١٠٠')>-1||c.indexOf('مائة')>-1||t.indexOf('(٣٣)')>-1)max=100;
+else if(c.indexOf('عشر')>-1)max=10;
+else if(c.indexOf('ثلاث')>-1)max=3;
+if(!max)return;
+var n=0,k=document.createElement('div');k.className='k';it.classList.add('cnt');it.querySelector('.body').appendChild(k);
+function a(v){return v.toLocaleString('ar-EG')}
+function show(){k.textContent=n===max?'✓ تم':a(n)+' / '+a(max)}
+show();
+it.addEventListener('click',function(){if(n<max){n++;show();if(n===max){it.classList.add('done');if(navigator.vibrate)navigator.vibrate(80)}}})});
 </script></body></html>
